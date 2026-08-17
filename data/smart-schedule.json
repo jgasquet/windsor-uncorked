@@ -1,0 +1,53 @@
+{
+  "station": "Windsor Station, 8900 Windsor Road, Windsor, CA 95492",
+  "scheduleEffective": "2026-04-12",
+  "weekday": {
+    "southboundSample": [
+      "3:56 AM",
+      "6:02 AM",
+      "7:14 AM",
+      "8:20 AM",
+      "11:05 AM",
+      "1:10 PM",
+      "3:45 PM",
+      "5:30 PM",
+      "6:52 PM",
+      "8:18 PM"
+    ],
+    "northboundSample": [
+      "6:49 AM",
+      "8:05 AM",
+      "9:40 AM",
+      "12:15 PM",
+      "2:30 PM",
+      "4:55 PM",
+      "6:40 PM",
+      "8:15 PM",
+      "9:47 PM",
+      "11:21 PM"
+    ]
+  },
+  "weekend": {
+    "southbound": {
+      "trips": 12,
+      "first": "7:08 AM",
+      "last": "8:03 PM"
+    },
+    "northbound": {
+      "trips": 12,
+      "first": "10:18 AM",
+      "last": "11:14 PM"
+    }
+  },
+  "fares": {
+    "perZoneAdult": 1.5,
+    "youthAndSenior": "free",
+    "weekendDayPass": 10,
+    "monthlyPass": 117
+  },
+  "travelTimeFromWindsor": {
+    "santaRosaDowntown": "15 min",
+    "petalumaDowntown": "41 min",
+    "sanRafael": "77 min"
+  }
+}

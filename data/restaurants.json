@@ -1,0 +1,993 @@
+[
+  {
+    "name": "Bricoleur Vineyards",
+    "cuisine": "Wine Country · Winery",
+    "price": 3,
+    "addr": "7394 Starr Rd",
+    "ambiance": 90,
+    "energy": 40,
+    "adventure": 55,
+    "group": true,
+    "capacity": 60,
+    "outdoor": true,
+    "tags": [
+      "Wine",
+      "Group Event Space",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "La Crema Estate at Saralee's Vineyard",
+    "cuisine": "Wine Country · Winery",
+    "price": 3,
+    "addr": "3575 Slusser Rd",
+    "ambiance": 92,
+    "energy": 35,
+    "adventure": 45,
+    "group": true,
+    "capacity": 80,
+    "outdoor": true,
+    "tags": [
+      "Wine",
+      "Russian River Valley",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "Martinelli Vineyards and Winery",
+    "cuisine": "Wine Country · Winery",
+    "price": 2,
+    "addr": "Windsor, CA — call for tasting room address",
+    "ambiance": 80,
+    "energy": 40,
+    "adventure": 40,
+    "group": true,
+    "capacity": 40,
+    "outdoor": true,
+    "tags": [
+      "Wine",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "Baldassari Wines",
+    "cuisine": "Wine Bar",
+    "price": 2,
+    "addr": "9058 Windsor Rd",
+    "ambiance": 75,
+    "energy": 65,
+    "adventure": 35,
+    "group": true,
+    "capacity": 35,
+    "outdoor": true,
+    "tags": [
+      "Wine",
+      "Live Music",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "Grand Cru Custom Crush",
+    "cuisine": "Wine Country · Winery Collective",
+    "price": 3,
+    "addr": "Windsor, CA",
+    "ambiance": 78,
+    "energy": 45,
+    "adventure": 50,
+    "group": true,
+    "capacity": 40,
+    "outdoor": false,
+    "tags": [
+      "Wine",
+      "Group Event Space"
+    ]
+  },
+  {
+    "name": "Notre Vue Estate Winery & Vineyards",
+    "cuisine": "Wine Country · Winery",
+    "price": 3,
+    "addr": "11010 Estate Lane",
+    "ambiance": 88,
+    "energy": 35,
+    "adventure": 40,
+    "group": true,
+    "capacity": 70,
+    "outdoor": true,
+    "tags": [
+      "Wine",
+      "Group Event Space",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "Mutt Lynch Winery",
+    "cuisine": "Wine Country · Winery",
+    "price": 2,
+    "addr": "Windsor, CA",
+    "ambiance": 70,
+    "energy": 55,
+    "adventure": 45,
+    "group": true,
+    "capacity": 35,
+    "outdoor": true,
+    "tags": [
+      "Wine",
+      "Dog-Friendly",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "J. Cage Cellars",
+    "cuisine": "Wine Country · Winery",
+    "price": 3,
+    "addr": "Downtown Windsor",
+    "ambiance": 76,
+    "energy": 40,
+    "adventure": 45,
+    "group": false,
+    "capacity": 24,
+    "outdoor": false,
+    "tags": [
+      "Wine",
+      "Downtown"
+    ]
+  },
+  {
+    "name": "Russian River Brewing Company – Windsor",
+    "cuisine": "Brewery",
+    "price": 2,
+    "addr": "700 Mitchell Ln",
+    "ambiance": 60,
+    "energy": 75,
+    "adventure": 45,
+    "group": true,
+    "capacity": 120,
+    "outdoor": true,
+    "tags": [
+      "Brewery",
+      "Group Event Space",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "The Publican",
+    "cuisine": "Pub · Brewery",
+    "price": 2,
+    "addr": "9057 Windsor Rd",
+    "ambiance": 55,
+    "energy": 70,
+    "adventure": 35,
+    "group": true,
+    "capacity": 50,
+    "outdoor": false,
+    "tags": [
+      "Brewery",
+      "Downtown"
+    ]
+  },
+  {
+    "name": "Barley & Bine Beer Cafe",
+    "cuisine": "Brewery · Pizza",
+    "price": 2,
+    "addr": "7765 Bell Rd",
+    "ambiance": 45,
+    "energy": 70,
+    "adventure": 35,
+    "group": true,
+    "capacity": 45,
+    "outdoor": true,
+    "tags": [
+      "Brewery",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "CUVER Belgian Brewers",
+    "cuisine": "Brewery",
+    "price": 2,
+    "addr": "7704 Bell Rd #A",
+    "ambiance": 55,
+    "energy": 65,
+    "adventure": 55,
+    "group": true,
+    "capacity": 40,
+    "outdoor": true,
+    "tags": [
+      "Brewery",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "Tilted Shed Ciderworks",
+    "cuisine": "Cidery",
+    "price": 2,
+    "addr": "7761 Bell Rd",
+    "ambiance": 50,
+    "energy": 55,
+    "adventure": 45,
+    "group": true,
+    "capacity": 35,
+    "outdoor": true,
+    "tags": [
+      "Cider",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "Sonoma Brothers Distilling",
+    "cuisine": "Distillery",
+    "price": 2,
+    "addr": "7759 Bell Rd",
+    "ambiance": 55,
+    "energy": 55,
+    "adventure": 50,
+    "group": true,
+    "capacity": 30,
+    "outdoor": false,
+    "tags": [
+      "Spirits"
+    ]
+  },
+  {
+    "name": "PizzaLeah",
+    "cuisine": "Pizza · Italian-American",
+    "price": 2,
+    "addr": "9240 Old Redwood Hwy #116",
+    "ambiance": 45,
+    "energy": 60,
+    "adventure": 25,
+    "group": true,
+    "capacity": 40,
+    "outdoor": false,
+    "tags": [
+      "Casual",
+      "Family"
+    ]
+  },
+  {
+    "name": "Grata Italian Eatery",
+    "cuisine": "Italian",
+    "price": 2,
+    "addr": "186 Windsor River Rd",
+    "ambiance": 70,
+    "energy": 50,
+    "adventure": 35,
+    "group": true,
+    "capacity": 45,
+    "outdoor": true,
+    "tags": [
+      "Downtown",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "Sweet T's Restaurant + Bar",
+    "cuisine": "Southern",
+    "price": 2,
+    "addr": "9098 Brooks Rd S",
+    "ambiance": 55,
+    "energy": 70,
+    "adventure": 45,
+    "group": true,
+    "capacity": 50,
+    "outdoor": false,
+    "tags": [
+      "Bar",
+      "Lively"
+    ]
+  },
+  {
+    "name": "Himalayan Restaurant",
+    "cuisine": "Indian · Nepalese",
+    "price": 2,
+    "addr": "810 McClelland Dr",
+    "ambiance": 50,
+    "energy": 45,
+    "adventure": 70,
+    "group": true,
+    "capacity": 35,
+    "outdoor": false,
+    "tags": [
+      "Adventurous"
+    ]
+  },
+  {
+    "name": "Tomi Thai",
+    "cuisine": "Thai",
+    "price": 2,
+    "addr": "426 Emily Rose Cir",
+    "ambiance": 45,
+    "energy": 40,
+    "adventure": 65,
+    "group": false,
+    "capacity": 20,
+    "outdoor": false,
+    "tags": [
+      "Adventurous"
+    ]
+  },
+  {
+    "name": "Qimura Sushi & Ramen",
+    "cuisine": "Japanese",
+    "price": 2,
+    "addr": "8960 Brooks Rd S",
+    "ambiance": 55,
+    "energy": 45,
+    "adventure": 70,
+    "group": true,
+    "capacity": 30,
+    "outdoor": false,
+    "tags": [
+      "Adventurous"
+    ]
+  },
+  {
+    "name": "Umé Japanese Bistro",
+    "cuisine": "Japanese",
+    "price": 2,
+    "addr": "8710 Old Redwood Hwy",
+    "ambiance": 50,
+    "energy": 35,
+    "adventure": 65,
+    "group": false,
+    "capacity": 18,
+    "outdoor": false,
+    "tags": [
+      "Intimate"
+    ]
+  },
+  {
+    "name": "Tian Yuen Asian Cuisine",
+    "cuisine": "Chinese",
+    "price": 2,
+    "addr": "610 McClelland Dr",
+    "ambiance": 40,
+    "energy": 40,
+    "adventure": 55,
+    "group": false,
+    "capacity": 24,
+    "outdoor": false,
+    "tags": [
+      "Casual"
+    ]
+  },
+  {
+    "name": "Yin Keng Restaurant",
+    "cuisine": "Chinese",
+    "price": 2,
+    "addr": "8840 Lakewood Dr",
+    "ambiance": 40,
+    "energy": 35,
+    "adventure": 50,
+    "group": false,
+    "capacity": 22,
+    "outdoor": false,
+    "tags": [
+      "Casual"
+    ]
+  },
+  {
+    "name": "Savor Vietnamese Cuisine",
+    "cuisine": "Vietnamese",
+    "price": 2,
+    "addr": "8970 Brooks Rd S",
+    "ambiance": 42,
+    "energy": 40,
+    "adventure": 60,
+    "group": false,
+    "capacity": 20,
+    "outdoor": false,
+    "tags": [
+      "Adventurous"
+    ]
+  },
+  {
+    "name": "KC's American Kitchen",
+    "cuisine": "American",
+    "price": 2,
+    "addr": "9501 Duvander Ln",
+    "ambiance": 55,
+    "energy": 55,
+    "adventure": 30,
+    "group": true,
+    "capacity": 55,
+    "outdoor": true,
+    "tags": [
+      "Outdoor",
+      "Family"
+    ]
+  },
+  {
+    "name": "KIN Windsor",
+    "cuisine": "American",
+    "price": 2,
+    "addr": "740 McClelland Dr",
+    "ambiance": 60,
+    "energy": 50,
+    "adventure": 35,
+    "group": true,
+    "capacity": 40,
+    "outdoor": false,
+    "tags": [
+      "Casual"
+    ]
+  },
+  {
+    "name": "Red Bee BBQ",
+    "cuisine": "BBQ",
+    "price": 2,
+    "addr": "6560 Hembree Ln",
+    "ambiance": 35,
+    "energy": 60,
+    "adventure": 40,
+    "group": true,
+    "capacity": 35,
+    "outdoor": true,
+    "tags": [
+      "Casual",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "Skillets Cafe",
+    "cuisine": "Breakfast · Brunch",
+    "price": 1,
+    "addr": "8776 Lakewood Dr",
+    "ambiance": 35,
+    "energy": 45,
+    "adventure": 20,
+    "group": false,
+    "capacity": 20,
+    "outdoor": false,
+    "tags": [
+      "Breakfast"
+    ]
+  },
+  {
+    "name": "Evy's Omelette Express",
+    "cuisine": "Brunch",
+    "price": 1,
+    "addr": "150 Windsor River Rd #9204",
+    "ambiance": 35,
+    "energy": 45,
+    "adventure": 20,
+    "group": true,
+    "capacity": 30,
+    "outdoor": false,
+    "tags": [
+      "Breakfast",
+      "Downtown"
+    ]
+  },
+  {
+    "name": "Grey Squirrel Manor — Local Provisions and Cafe",
+    "cuisine": "Cafe",
+    "price": 2,
+    "addr": "630 McClelland Dr",
+    "ambiance": 55,
+    "energy": 40,
+    "adventure": 35,
+    "group": false,
+    "capacity": 20,
+    "outdoor": false,
+    "tags": [
+      "Cafe",
+      "New"
+    ]
+  },
+  {
+    "name": "Aztec Grill",
+    "cuisine": "Mexican",
+    "price": 1,
+    "addr": "9120 Old Redwood Hwy",
+    "ambiance": 35,
+    "energy": 50,
+    "adventure": 45,
+    "group": false,
+    "capacity": 24,
+    "outdoor": false,
+    "tags": [
+      "Casual"
+    ]
+  },
+  {
+    "name": "Martin's Taqueria",
+    "cuisine": "Mexican",
+    "price": 1,
+    "addr": "10333 Old Redwood Hwy",
+    "ambiance": 30,
+    "energy": 50,
+    "adventure": 45,
+    "group": false,
+    "capacity": 20,
+    "outdoor": false,
+    "tags": [
+      "Casual"
+    ]
+  },
+  {
+    "name": "Mi Pueblo Windsor",
+    "cuisine": "Mexican",
+    "price": 1,
+    "addr": "8832 Lakewood Dr",
+    "ambiance": 30,
+    "energy": 50,
+    "adventure": 45,
+    "group": false,
+    "capacity": 24,
+    "outdoor": false,
+    "tags": [
+      "Casual"
+    ]
+  },
+  {
+    "name": "El Gallo Negro",
+    "cuisine": "Bar & Grill",
+    "price": 2,
+    "addr": "8465 Old Redwood Hwy",
+    "ambiance": 45,
+    "energy": 65,
+    "adventure": 40,
+    "group": true,
+    "capacity": 30,
+    "outdoor": false,
+    "tags": [
+      "Bar",
+      "Lively"
+    ]
+  },
+  {
+    "name": "Lupe's Diner & Agave Room",
+    "cuisine": "Mexican Diner",
+    "price": 2,
+    "addr": "Windsor, CA",
+    "ambiance": 45,
+    "energy": 55,
+    "adventure": 45,
+    "group": true,
+    "capacity": 35,
+    "outdoor": false,
+    "tags": [
+      "Casual",
+      "Bar"
+    ]
+  },
+  {
+    "name": "Machado Burgers",
+    "cuisine": "Burgers",
+    "price": 1,
+    "addr": "Bell Village Shopping Center, Windsor",
+    "ambiance": 35,
+    "energy": 50,
+    "adventure": 25,
+    "group": false,
+    "capacity": 20,
+    "outdoor": false,
+    "tags": [
+      "Casual",
+      "Family"
+    ]
+  },
+  {
+    "name": "Paradise Burger And Kitchen",
+    "cuisine": "Hamburger",
+    "price": 1,
+    "addr": "8465 Old Redwood Hwy STE 300",
+    "ambiance": 35,
+    "energy": 50,
+    "adventure": 25,
+    "group": false,
+    "capacity": 20,
+    "outdoor": false,
+    "tags": [
+      "Casual",
+      "Family"
+    ]
+  },
+  {
+    "name": "Windsor Bar & Grill @ Holiday Inn",
+    "cuisine": "Modern European · Hotel",
+    "price": 2,
+    "addr": "8757 Old Redwood Hwy",
+    "ambiance": 60,
+    "energy": 45,
+    "adventure": 30,
+    "group": true,
+    "capacity": 90,
+    "outdoor": false,
+    "tags": [
+      "Banquet Space",
+      "Hotel"
+    ]
+  },
+  {
+    "name": "BACI Kitchen",
+    "cuisine": "Italian",
+    "price": 2,
+    "addr": "399 Business Park Ct #306",
+    "ambiance": 45,
+    "energy": 40,
+    "adventure": 35,
+    "group": false,
+    "capacity": 18,
+    "outdoor": false,
+    "tags": [
+      "Casual"
+    ]
+  },
+  {
+    "name": "Mountain Mike's Pizza",
+    "cuisine": "Pizza",
+    "price": 1,
+    "addr": "6580 Hembree Ln",
+    "ambiance": 30,
+    "energy": 50,
+    "adventure": 20,
+    "group": true,
+    "capacity": 30,
+    "outdoor": false,
+    "tags": [
+      "Casual",
+      "Family"
+    ]
+  },
+  {
+    "name": "Pizza Guys",
+    "cuisine": "Pizza",
+    "price": 1,
+    "addr": "6500 Hembree Ln Suite #202",
+    "ambiance": 28,
+    "energy": 45,
+    "adventure": 20,
+    "group": false,
+    "capacity": 20,
+    "outdoor": false,
+    "tags": [
+      "Casual",
+      "Family"
+    ]
+  },
+  {
+    "name": "Round Table Pizza",
+    "cuisine": "Pizza",
+    "price": 1,
+    "addr": "8499 Old Redwood Hwy",
+    "ambiance": 28,
+    "energy": 45,
+    "adventure": 20,
+    "group": true,
+    "capacity": 30,
+    "outdoor": false,
+    "tags": [
+      "Casual",
+      "Family"
+    ]
+  },
+  {
+    "name": "Mary's Pizza Shack",
+    "cuisine": "Pizza",
+    "price": 1,
+    "addr": "9010 Brooks Rd S",
+    "ambiance": 32,
+    "energy": 50,
+    "adventure": 20,
+    "group": true,
+    "capacity": 35,
+    "outdoor": false,
+    "tags": [
+      "Casual",
+      "Family"
+    ]
+  },
+  {
+    "name": "Ana's Cafe & Espresso",
+    "cuisine": "Coffee Shop",
+    "price": 1,
+    "addr": "10333 Old Redwood Hwy #103",
+    "ambiance": 30,
+    "energy": 35,
+    "adventure": 15,
+    "group": false,
+    "capacity": 15,
+    "outdoor": false,
+    "tags": [
+      "Coffee"
+    ]
+  },
+  {
+    "name": "Starbucks",
+    "cuisine": "Coffee Shop",
+    "price": 1,
+    "addr": "9234 Old Redwood Hwy (also 9000 Brooks Rd S)",
+    "ambiance": 25,
+    "energy": 40,
+    "adventure": 10,
+    "group": false,
+    "capacity": 15,
+    "outdoor": false,
+    "tags": [
+      "Coffee"
+    ]
+  },
+  {
+    "name": "West Coast Sourdough",
+    "cuisine": "Sandwich Shop",
+    "price": 1,
+    "addr": "8790 Lakewood Dr",
+    "ambiance": 28,
+    "energy": 40,
+    "adventure": 15,
+    "group": false,
+    "capacity": 18,
+    "outdoor": false,
+    "tags": [
+      "Casual"
+    ]
+  },
+  {
+    "name": "Sourdough & Co",
+    "cuisine": "Sandwich Shop",
+    "price": 1,
+    "addr": "6560 Hembree Ln #190",
+    "ambiance": 28,
+    "energy": 40,
+    "adventure": 15,
+    "group": false,
+    "capacity": 18,
+    "outdoor": false,
+    "tags": [
+      "Casual"
+    ]
+  },
+  {
+    "name": "A&W Restaurant",
+    "cuisine": "Fast Food",
+    "price": 1,
+    "addr": "6610 Hembree Ln",
+    "ambiance": 20,
+    "energy": 40,
+    "adventure": 10,
+    "group": false,
+    "capacity": 15,
+    "outdoor": false,
+    "tags": [
+      "Casual",
+      "Family"
+    ]
+  },
+  {
+    "name": "Applebee's Grill + Bar",
+    "cuisine": "American",
+    "price": 2,
+    "addr": "8931 Brooks Rd S",
+    "ambiance": 35,
+    "energy": 45,
+    "adventure": 20,
+    "group": true,
+    "capacity": 45,
+    "outdoor": false,
+    "tags": [
+      "Casual",
+      "Family"
+    ]
+  },
+  {
+    "name": "Fleur Sauvage Chocolates",
+    "cuisine": "Chocolate Shop",
+    "price": 2,
+    "addr": "Windsor, CA 95492",
+    "ambiance": 45,
+    "energy": 30,
+    "adventure": 35,
+    "group": false,
+    "capacity": 12,
+    "outdoor": false,
+    "tags": [
+      "Dessert",
+      "Shopping"
+    ]
+  },
+  {
+    "name": "Two Dog Night Creamery",
+    "cuisine": "Dessert",
+    "price": 1,
+    "addr": "9240 Old Redwood Hwy #100",
+    "ambiance": 30,
+    "energy": 55,
+    "adventure": 20,
+    "group": false,
+    "capacity": 15,
+    "outdoor": true,
+    "tags": [
+      "Dessert",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "Baskin-Robbins",
+    "cuisine": "Ice Cream",
+    "price": 1,
+    "addr": "9075 Windsor Rd",
+    "ambiance": 25,
+    "energy": 45,
+    "adventure": 15,
+    "group": false,
+    "capacity": 12,
+    "outdoor": false,
+    "tags": [
+      "Dessert"
+    ]
+  },
+  {
+    "name": "Moxie's Yogurt Shop",
+    "cuisine": "Ice Cream & Frozen Yogurt",
+    "price": 1,
+    "addr": "8930 Brooks Rd S",
+    "ambiance": 25,
+    "energy": 45,
+    "adventure": 15,
+    "group": false,
+    "capacity": 12,
+    "outdoor": false,
+    "tags": [
+      "Dessert"
+    ]
+  },
+  {
+    "name": "Fruity Moto",
+    "cuisine": "Juice Bar",
+    "price": 1,
+    "addr": "9054 Windsor Rd",
+    "ambiance": 35,
+    "energy": 45,
+    "adventure": 25,
+    "group": false,
+    "capacity": 12,
+    "outdoor": false,
+    "tags": [
+      "Casual"
+    ]
+  },
+  {
+    "name": "BurtoNZ Bakery",
+    "cuisine": "Bakery · Cafe",
+    "price": 1,
+    "addr": "9076 Brooks Road South",
+    "ambiance": 30,
+    "energy": 35,
+    "adventure": 30,
+    "group": false,
+    "capacity": 15,
+    "outdoor": false,
+    "tags": [
+      "Bakery"
+    ]
+  },
+  {
+    "name": "Oliver's Market – Windsor",
+    "cuisine": "Market · Deli · Catering",
+    "price": 2,
+    "addr": "9230 Old Redwood Hwy",
+    "ambiance": 40,
+    "energy": 45,
+    "adventure": 25,
+    "group": false,
+    "capacity": 0,
+    "outdoor": false,
+    "tags": [
+      "Grab & Go",
+      "Grocery"
+    ]
+  },
+  {
+    "name": "Castaneda's Marketplace",
+    "cuisine": "Deli · Mexican Market",
+    "price": 1,
+    "addr": "8465 Old Redwood Highway, Suite 60",
+    "ambiance": 25,
+    "energy": 40,
+    "adventure": 40,
+    "group": true,
+    "capacity": 30,
+    "outdoor": false,
+    "tags": [
+      "Grab & Go"
+    ]
+  },
+  {
+    "name": "Pohley's Market",
+    "cuisine": "Market · Grocery",
+    "price": 1,
+    "addr": "Windsor, CA",
+    "ambiance": 25,
+    "energy": 35,
+    "adventure": 20,
+    "group": false,
+    "capacity": 0,
+    "outdoor": false,
+    "tags": [
+      "Grocery",
+      "Grab & Go"
+    ]
+  },
+  {
+    "name": "Grocery Outlet – Windsor",
+    "cuisine": "Market · Grocery",
+    "price": 1,
+    "addr": "6400 Hembree Ln",
+    "ambiance": 20,
+    "energy": 35,
+    "adventure": 15,
+    "group": false,
+    "capacity": 0,
+    "outdoor": false,
+    "tags": [
+      "Grocery",
+      "Grab & Go"
+    ]
+  },
+  {
+    "name": "Hampton Inn & Suites Windsor – Sonoma Wine Country",
+    "cuisine": "Lodging",
+    "price": 2,
+    "addr": "8937 Brooks Rd S",
+    "ambiance": 55,
+    "energy": 35,
+    "adventure": 20,
+    "group": true,
+    "capacity": 80,
+    "outdoor": false,
+    "tags": [
+      "Lodging",
+      "Group Event Space"
+    ]
+  },
+  {
+    "name": "WorldMark Windsor",
+    "cuisine": "Lodging · Resort",
+    "price": 2,
+    "addr": "1251 Shiloh Rd",
+    "ambiance": 50,
+    "energy": 35,
+    "adventure": 20,
+    "group": true,
+    "capacity": 60,
+    "outdoor": true,
+    "tags": [
+      "Lodging",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "Windsor Golf Club",
+    "cuisine": "Golf · Attraction",
+    "price": 2,
+    "addr": "1340 19th Hole Dr",
+    "ambiance": 55,
+    "energy": 45,
+    "adventure": 25,
+    "group": true,
+    "capacity": 100,
+    "outdoor": true,
+    "tags": [
+      "Attraction",
+      "Group Event Space",
+      "Outdoor"
+    ]
+  },
+  {
+    "name": "Garrett Ace Hardware",
+    "cuisine": "Hardware · Shopping",
+    "price": 1,
+    "addr": "10540 Old Redwood Hwy",
+    "ambiance": 20,
+    "energy": 35,
+    "adventure": 10,
+    "group": false,
+    "capacity": 0,
+    "outdoor": false,
+    "tags": [
+      "Shopping"
+    ]
+  }
+]

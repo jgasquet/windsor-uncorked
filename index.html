@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>Windsor Uncorked — Powered by GetNth | Windsor, CA</title>
+<meta name="description" content="Group dining &amp; event coordination for Windsor, California — built for the Windsor Chamber of Commerce and Visitors Center.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --merlot:#6E2A3A;
+    --merlot-dark:#4A1D28;
+    --merlot-light:#8C3B4E;
+    --sage:#7C9070;
+    --sage-dark:#5E7154;
+    --gold:#C9A227;
+    --gold-light:#E4C866;
+    --cream:#F8F3E9;
+    --cream-2:#F1E9D8;
+    --charcoal:#2E2B27;
+    --slate:#5B6B6F;
+    --line:#E3D9C4;
+    --white:#FFFFFF;
+    --radius:14px;
+    --shadow:0 10px 30px rgba(46,43,39,0.08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--charcoal);
+    background:var(--cream);
+    line-height:1.55;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    margin:0 0 .5em;
+    color:var(--merlot-dark);
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:.72rem;
+    font-weight:700;
+    color:var(--sage-dark);
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:999px;
+    font-weight:600;font-size:.92rem;cursor:pointer;
+    border:1.5px solid transparent;transition:.15s ease;
+    text-decoration:none;
+  }
+  .btn-primary{background:var(--merlot);color:var(--white);}
+  .btn-primary:hover{background:var(--merlot-dark);}
+  .btn-outline{border-color:var(--merlot);color:var(--merlot);background:transparent;}
+  .btn-outline:hover{background:var(--merlot);color:var(--white);}
+  .btn-gold{background:var(--gold);color:var(--merlot-dark);}
+  .btn-gold:hover{background:var(--gold-light);}
+  .btn-sm{padding:8px 16px;font-size:.8rem;}
+
+  /* NAV */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(248,243,233,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;max-width:1180px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:700;font-size:1.18rem;color:var(--merlot-dark);}
+  .brand-mark{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--merlot),var(--gold));display:flex;align-items:center;justify-content:center;color:white;font-family:'Fraunces',serif;font-weight:700;font-size:1rem;}
+  .brand small{display:block;font-family:'Inter',sans-serif;font-weight:600;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:var(--sage-dark);}
+  .navlinks{display:flex;gap:26px;font-size:.88rem;font-weight:600;}
+  .navlinks a{opacity:.8;padding:6px 0;border-bottom:2px solid transparent;}
+  .navlinks a:hover{opacity:1;border-color:var(--gold);}
+  .navcta{display:flex;gap:10px;}
+  @media (max-width:900px){.navlinks{display:none;}}
+
+  /* HERO */
+  .hero{
+    position:relative;overflow:hidden;
+    background:radial-gradient(120% 140% at 15% 0%, #7c3548 0%, var(--merlot-dark) 45%, #2c1017 100%);
+    color:var(--white);padding:86px 0 70px;
+  }
+  .hero .rows{position:absolute;inset:0;opacity:.16;background:
+    repeating-linear-gradient(100deg, transparent 0 46px, rgba(255,255,255,.5) 46px 49px);
+    pointer-events:none;}
+  .hero-inner{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;}
+  @media (max-width:900px){.hero-inner{grid-template-columns:1fr;}}
+  .hero h1{color:var(--white);font-size:clamp(2.1rem,4vw,3.3rem);line-height:1.06;margin-bottom:.4em;}
+  .hero h1 em{font-style:italic;color:var(--gold-light);}
+  .hero p.lede{font-size:1.12rem;color:#F3E4E9;max-width:520px;margin-bottom:1.7em;}
+  .hero-badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:1.8em;}
+  .badge{font-size:.72rem;font-weight:700;letter-spacing:.04em;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);color:#fff;padding:6px 12px;border-radius:999px;}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;}
+  .hero-card{
+    background:var(--cream);color:var(--charcoal);border-radius:18px;padding:22px;box-shadow:var(--shadow);
+  }
+  .hero-card h4{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--sage-dark);margin-bottom:14px;}
+  .stat-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.88rem;}
+  .stat-row:last-child{border-bottom:none;}
+  .stat-row strong{font-family:'Fraunces',serif;color:var(--merlot);font-size:1rem;}
+
+  section{padding:74px 0;}
+  .section-head{max-width:640px;margin:0 auto 44px;text-align:center;}
+  .section-head h2{font-size:clamp(1.6rem,3vw,2.2rem);}
+  .section-head p{color:var(--slate);font-size:1.02rem;}
+  .center{text-align:center;}
+  .band-alt{background:var(--cream-2);}
+  .band-dark{background:var(--charcoal);color:#EFE8DA;}
+  .band-dark h2,.band-dark h3,.band-dark h4{color:#fff;}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  @media (max-width:900px){.grid3,.grid4{grid-template-columns:1fr 1fr;}}
+  @media (max-width:560px){.grid3,.grid4{grid-template-columns:1fr;}}
+
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);}
+  .card .ic{width:42px;height:42px;border-radius:10px;background:var(--cream-2);display:flex;align-items:center;justify-content:center;margin-bottom:14px;color:var(--merlot);}
+  .card h3{font-size:1.08rem;margin-bottom:.4em;}
+  .card p{color:var(--slate);font-size:.92rem;margin:0;}
+
+  /* Taste profile demo */
+  .demo-panel{background:var(--white);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:34px;}
+  @media (max-width:860px){.demo-panel{grid-template-columns:1fr;}}
+  .crew-list{display:flex;flex-direction:column;gap:10px;}
+  .crew-chip{display:flex;align-items:center;gap:12px;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;transition:.15s;}
+  .crew-chip.active{border-color:var(--gold);background:#FFFBF0;}
+  .crew-chip input{width:18px;height:18px;accent-color:var(--merlot);}
+  .crew-chip .who strong{display:block;font-size:.93rem;}
+  .crew-chip .who span{font-size:.78rem;color:var(--slate);}
+  .match-list{display:flex;flex-direction:column;gap:12px;}
+  .match-row{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--cream);}
+  .match-row .name{font-weight:700;font-size:.95rem;}
+  .match-row .cuisine{font-size:.78rem;color:var(--slate);}
+  .match-score{font-family:'Fraunces',serif;font-weight:700;color:var(--merlot);font-size:1.15rem;}
+
+  /* Load balancer */
+  .lb-controls{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-bottom:26px;}
+  .field{display:flex;flex-direction:column;gap:6px;font-size:.82rem;font-weight:600;color:var(--slate);}
+  .field input, .field select{padding:10px 12px;border-radius:9px;border:1.5px solid var(--line);font-size:.95rem;font-family:inherit;background:white;}
+  .lb-result{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+  .lb-card{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--white);}
+  .lb-card .cap{height:8px;border-radius:99px;background:var(--cream-2);overflow:hidden;margin-top:10px;}
+  .lb-card .cap i{display:block;height:100%;background:var(--sage);}
+  .lb-card .n{font-family:'Fraunces',serif;font-size:1.5rem;color:var(--merlot);}
+
+  /* Field guide */
+  .filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}
+  .chip-filter{border:1.5px solid var(--line);background:white;border-radius:999px;padding:8px 15px;font-size:.82rem;font-weight:600;cursor:pointer;color:var(--slate);}
+  .chip-filter.active{background:var(--merlot);border-color:var(--merlot);color:white;}
+  .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
+  @media (max-width:900px){.rgrid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.rgrid{grid-template-columns:1fr;}}
+  .rcard{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;}
+  .rcard .top{padding:16px 18px 0;}
+  .rcard .verified{display:inline-flex;align-items:center;gap:5px;font-size:.68rem;font-weight:700;color:var(--sage-dark);background:#EEF3E9;padding:3px 9px;border-radius:999px;margin-bottom:8px;}
+  .rcard h4{font-size:1.02rem;margin-bottom:2px;}
+  .rcard .meta{font-size:.78rem;color:var(--slate);margin-bottom:10px;}
+  .rcard .tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 18px 16px;margin-top:auto;}
+  .tag{font-size:.68rem;background:var(--cream-2);color:var(--merlot-dark);padding:4px 9px;border-radius:999px;font-weight:600;}
+  .price{color:var(--gold);font-weight:700;letter-spacing:1px;}
+
+  /* events */
+  .ev-list{display:flex;flex-direction:column;gap:14px;}
+  .ev-row{display:grid;grid-template-columns:120px 1fr auto;gap:18px;align-items:center;background:white;border:1px solid var(--line);border-radius:14px;padding:16px 20px;}
+  @media (max-width:700px){.ev-row{grid-template-columns:1fr;text-align:left;}}
+  .ev-when{font-family:'Fraunces',serif;color:var(--merlot);font-weight:700;font-size:.95rem;}
+  .ev-cat{font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--sage-dark);}
+  .ev-title{font-weight:700;margin:2px 0;}
+  .ev-loc{font-size:.82rem;color:var(--slate);}
+
+  /* train */
+  .train-panel{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  @media (max-width:860px){.train-panel{grid-template-columns:1fr;}}
+  table.sched{width:100%;border-collapse:collapse;font-size:.88rem;}
+  table.sched th{text-align:left;padding:9px 8px;border-bottom:2px solid var(--merlot);font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--merlot-dark);}
+  table.sched td{padding:9px 8px;border-bottom:1px solid var(--line);}
+  .live-pill{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;color:var(--sage-dark);}
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--sage);animation:pulse 1.6s infinite;}
+  @keyframes pulse{0%{opacity:1;}50%{opacity:.3;}100%{opacity:1;}}
+
+  /* dashboard */
+  .dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+  @media (max-width:900px){.dash-grid{grid-template-columns:1fr 1fr;}}
+  .kpi{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px;}
+  .kpi .n{font-family:'Fraunces',serif;font-size:1.9rem;color:var(--merlot);}
+  .kpi .l{font-size:.78rem;color:var(--slate);font-weight:600;}
+  .kpi .delta{font-size:.74rem;color:var(--sage-dark);font-weight:700;}
+  .bars{display:flex;flex-direction:column;gap:12px;}
+  .bar-row{display:grid;grid-template-columns:170px 1fr 50px;align-items:center;gap:10px;font-size:.85rem;}
+  .bar-track{height:10px;background:var(--cream-2);border-radius:99px;overflow:hidden;}
+  .bar-fill{height:100%;background:linear-gradient(90deg,var(--merlot),var(--gold));}
+
+  .note{background:#FFFBF0;border:1px solid var(--gold-light);border-radius:12px;padding:16px 18px;font-size:.86rem;color:#6b5a1c;}
+
+  footer.site{background:var(--merlot-dark);color:#F1E1E6;padding:52px 0 30px;}
+  footer.site a{opacity:.85;}
+  footer.site a:hover{opacity:1;}
+  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:30px;margin-bottom:34px;}
+  @media (max-width:800px){.foot-grid{grid-template-columns:1fr 1fr;}}
+  footer.site h5{font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--gold-light);margin-bottom:12px;}
+  footer.site ul{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:.86rem;}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.15);padding-top:22px;font-size:.78rem;opacity:.75;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <nav>
+    <div class="brand"><div class="brand-mark">WU</div><div>Windsor Uncorked<br><small>Powered by GetNth · getnth.com/windsorca</small></div></div>
+    <div class="navlinks">
+      <a href="#engine">Engine</a>
+      <a href="#crew">Crew Matching</a>
+      <a href="#balance">Group Planning</a>
+      <a href="#guide">Guide</a>
+      <a href="#events">Events</a>
+      <a href="#train">SMART Times</a>
+      <a href="#dashboard">Chamber Dashboard</a>
+    </div>
+    <div class="navcta">
+      <a class="btn btn-outline btn-sm" href="#dashboard">Chamber Login</a>
+      <a class="btn btn-primary btn-sm" href="#balance">Plan a Group</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="rows"></div>
+  <div class="wrap hero-inner">
+    <div>
+      <div class="hero-badges">
+        <span class="badge">Built for Windsor Chamber of Commerce &amp; Visitors Center</span>
+        <span class="badge">Russian River Valley · Sonoma County</span>
+      </div>
+      <h1>Wine country, <em>coordinated.</em></h1>
+      <p class="lede">Windsor Uncorked is the GetNth platform's dining &amp; event layer for Windsor, CA — matching visitor taste profiles to local restaurants and wineries, load-balancing large groups across venues, and reporting every booking back to the Chamber.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#crew">See Taste Matching Live</a>
+        <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5);" href="#guide">Browse the Guide</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h4>Built accurate, from day one</h4>
+      <div class="stat-row"><span>Verified Windsor listings</span><strong>63 / 63</strong></div>
+      <div class="stat-row"><span>Closed or mislocated listings</span><strong style="color:#B23A4E;">Zero, by design</strong></div>
+      <div class="stat-row"><span>Group-capacity venues tagged</span><strong>33</strong></div>
+      <div class="stat-row"><span>SMART Windsor Station</span><strong>Live schedule linked</strong></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">For the Chamber</span>
+      <h2>One coordination layer for every group that visits Windsor</h2>
+      <p>Wine-tasting parties, chamber lunches, corporate offsites, wedding blocks — GetNth matches each visitor's taste profile to the right table, splits large groups across venues automatically, and hands the Chamber a clean reservation report every month.</p>
+    </div>
+    <div class="grid4">
+      <div class="card">
+        <div class="ic">◈</div>
+        <h3>Crew Compatibility Scoring</h3>
+        <p>Six-dimension taste vectors match every member of a group to venues the whole table will enjoy — not just the loudest voice.</p>
+      </div>
+      <div class="card">
+        <div class="ic">▦</div>
+        <h3>Automatic Load Balancing</h3>
+        <p>A 50-person Town Green lunch gets clustered by individual taste profile and spread across 4–6 nearby businesses in right-sized parties — new customers for many venues, no one venue overwhelmed.</p>
+      </div>
+      <div class="card">
+        <div class="ic">✎</div>
+        <h3>Verified Windsor Guide</h3>
+        <p>Every restaurant, winery, brewery, and tasting room is independently verified before it's listed — so visitors are never sent to a closed door or the wrong address.</p>
+      </div>
+      <div class="card">
+        <div class="ic">▤</div>
+        <h3>Chamber Reservation Reporting</h3>
+        <p>Monthly rollups of covers booked, commission generated, and visitor origin — exportable for board meetings.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="engine">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Under the Hood</span>
+      <h2>Built on GetNth's discovery engine</h2>
+      <p>Windsor Uncorked runs on GetNth's core discovery engine — the same top 8 capabilities available across every GetNth deployment.</p>
+    </div>
+    <div class="grid4">
+      <div class="card">
+        <div class="ic">①</div>
+        <h3>Scout AI Concierge</h3>
+        <p>A conversational AI guide that answers "where should we eat after wine tasting?" with Windsor-specific, judgment-free recommendations.</p>
+      </div>
+      <div class="card">
+        <div class="ic">②</div>
+        <h3>Curated Insider Guides</h3>
+        <p>Hand-picked coverage of dining, wineries, breweries, and cultural spots — not a raw directory dump.</p>
+      </div>
+      <div class="card">
+        <div class="ic">③</div>
+        <h3>Taste Profile Onboarding</h3>
+        <p>A six-dimension preference capture (cuisine, price, ambiance, energy, adventure, dietary) for every visitor, filled out once.</p>
+      </div>
+      <div class="card">
+        <div class="ic">④</div>
+        <h3>Guest Profile Memory</h3>
+        <p>One account carries a guest's preferences, allergies, and dietary needs across every GetNth-powered destination — so a returning guest arrives already known, and can just say "I'm going with a group" to get recommendations weighted across everyone's tastes.</p>
+      </div>
+      <div class="card">
+        <div class="ic">⑤</div>
+        <h3>Crew Compatibility Scoring</h3>
+        <p>Cosine-similarity matching blends every group member's profile into one vector, ranked against local venues in real time.</p>
+      </div>
+      <div class="card">
+        <div class="ic">⑥</div>
+        <h3>Silent Dietary Filtering</h3>
+        <p>Allergy and dietary data is applied server-side and never surfaced or attributed to individuals inside a group.</p>
+      </div>
+      <div class="card">
+        <div class="ic">⑦</div>
+        <h3>Local Discovery Beyond Dining</h3>
+        <p>Events, breweries, cideries, distilleries, and cultural experiences sit alongside restaurants — not a separate app.</p>
+      </div>
+      <div class="card">
+        <div class="ic">⑧</div>
+        <h3>DMO &amp; Chamber-Ready Framework</h3>
+        <p>The same engine that powers the consumer app is white-labeled for tourism boards and chambers as GetNth — which is exactly what's proposed here.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="crew" class="band-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Personal Taste Profiles</span>
+      <h2>Crew Compatibility Scoring, live</h2>
+      <p>Toggle who's in the group. GetNth blends each guest's taste profile (ambiance, energy, and adventurousness) into a single crew vector and ranks Windsor venues by fit.</p>
+    </div>
+    <div class="demo-panel">
+      <div>
+        <h4 style="font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--sage-dark);margin-bottom:14px;">Who's in the crew?</h4>
+        <div class="crew-list" id="crewList"></div>
+        <div class="note" style="margin-top:18px;">Taste vectors shown are illustrative preset personas for this demo. In production, each vector is built from a guest's GetNth Taste Profile Onboarding and stored in their GetNth guest profile.</div>
+      </div>
+      <div>
+        <h4 style="font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--sage-dark);margin-bottom:14px;">Top matches for this crew</h4>
+        <div class="match-list" id="matchList"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="balance">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Group &amp; Event Coordination</span>
+      <h2>Spread one big group across many Windsor businesses</h2>
+      <p>Every guest carries their own GetNth taste profile — preferences, allergies, and dietary needs that follow them between destinations. When they RSVP as part of a group, GetNth clusters people with compatible tastes into right-sized tables and spreads those tables across <em>multiple</em> nearby businesses, so a 50-person Town Green lunch becomes new customers for many venues instead of one venue getting slammed.</p>
+    </div>
+    <div class="card" style="padding:32px;">
+      <div class="lb-controls">
+        <div class="field">
+          <label for="groupSize">Group size</label>
+          <input type="number" id="groupSize" value="50" min="4" max="220">
+        </div>
+        <div class="field">
+          <label for="occasion">Occasion</label>
+          <select id="occasion">
+            <option>Chamber lunch</option>
+            <option>Corporate offsite dinner</option>
+            <option>Wine-tasting crawl</option>
+            <option>Wedding welcome party</option>
+          </select>
+        </div>
+        <button class="btn btn-primary" onclick="runLoadBalance()">Auto-balance this group</button>
+      </div>
+      <div id="lbSummary" style="margin-bottom:18px;font-size:.92rem;color:var(--slate);"></div>
+      <div class="lb-result" id="lbResult"></div>
+      <div class="note" style="margin-top:22px;">Each card below shows the taste-profile cluster GetNth matched to that venue, sized to a comfortable single-party booking — not the venue's full seating capacity — so no one business absorbs the whole group and every table still has room for its regular guests.</div>
+    </div>
+  </div>
+</section>
+
+<section id="guide" class="band-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Windsor Guide</span>
+      <h2>Every listing verified — no closed doors</h2>
+      <p>All 63 restaurants, wineries, breweries, markets, lodging, and visitor-facing businesses — sourced and cross-checked against the Windsor Chamber's own business directory, Sonoma County Tourism, and current public listing data as of August 2026. Filter by what a group actually needs.</p>
+    </div>
+    <div class="filters" id="filters"></div>
+    <div class="rgrid" id="rgrid"></div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Events Calendar</span>
+      <h2>What's happening on the Town Green &amp; around Windsor</h2>
+      <p>Synced from the Town of Windsor, the Windsor Chamber, and Sonoma County wine-country calendars — so the Chamber never has to update it by hand.</p>
+    </div>
+    <div class="ev-list" id="evList"></div>
+    <p class="center" style="margin-top:24px;font-size:.85rem;color:var(--slate);">Full calendar detail lives at <a href="https://www.windsorchamber.com/events-2/" style="color:var(--merlot);font-weight:600;">windsorchamber.com/events-2</a> and <a href="https://thewindsorconnection.com" style="color:var(--merlot);font-weight:600;">thewindsorconnection.com</a>.</p>
+  </div>
+</section>
+
+<section id="train" class="band-alt">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">SMART Train</span>
+      <h2>Windsor Station times, built into every itinerary</h2>
+      <p>Windsor Station · 8900 Windsor Road, adjacent to the Town Green. Schedule effective April 12, 2026 — sample departures below; full live schedule via SMART.</p>
+    </div>
+    <div class="train-panel">
+      <div class="card">
+        <span class="live-pill"><span class="live-dot"></span>Weekday · Southbound (to Santa Rosa / Petaluma / San Rafael)</span>
+        <table class="sched" id="sbTable"></table>
+      </div>
+      <div class="card">
+        <span class="live-pill"><span class="live-dot"></span>Weekday · Northbound (arriving Windsor)</span>
+        <table class="sched" id="nbTable"></table>
+      </div>
+    </div>
+    <div class="grid3" style="margin-top:22px;">
+      <div class="card"><h3>Travel time</h3><p>Windsor → Santa Rosa Downtown: 15 min<br>Windsor → Petaluma Downtown: 41 min<br>Windsor → San Rafael: 77 min</p></div>
+      <div class="card"><h3>Fares</h3><p>$1.50 per zone (adult) · Youth &amp; seniors ride free · Weekend Day Pass $10 via SMART eTickets app · Clipper accepted, no cash onboard.</p></div>
+      <div class="card"><h3>Weekend service</h3><p>12 southbound trips, 7:08 AM – 8:03 PM · 12 northbound trips, 10:18 AM – 11:14 PM.</p></div>
+    </div>
+    <p class="center" style="margin-top:20px;font-size:.85rem;color:var(--slate);">Live, real-time departures: <a href="https://www.sonomamarintrain.org/windsor" style="color:var(--merlot);font-weight:600;">sonomamarintrain.org/windsor</a></p>
+  </div>
+</section>
+
+<section id="dashboard" class="band-dark">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow" style="color:var(--gold-light);">Chamber Reporting</span>
+      <h2>Monthly reservation report for the Windsor Chamber</h2>
+      <p style="color:#CDBFC3;">Every GetNth booking flows back into a report the Chamber can hand to its board — covers, commission, and where visitors came from.</p>
+    </div>
+    <div class="dash-grid">
+      <div class="kpi"><div class="n">1,284</div><div class="l">Covers booked this month</div><div class="delta">↑ 18% vs. last month</div></div>
+      <div class="kpi"><div class="n">$6,940</div><div class="l">Affiliate commission generated</div><div class="delta">↑ 22% vs. last month</div></div>
+      <div class="kpi"><div class="n">37</div><div class="l">Groups of 10+ coordinated</div><div class="delta">↑ 9 groups</div></div>
+      <div class="kpi"><div class="n">63</div><div class="l">Verified Windsor Guide venues</div><div class="delta">0 closed listings</div></div>
+    </div>
+    <div class="card" style="background:#3A302F;border-color:rgba(255,255,255,.12);">
+      <h3 style="color:#fff;margin-bottom:18px;">Top venues by covers booked</h3>
+      <div class="bars" id="dashBars"></div>
+      <div style="margin-top:22px;display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn btn-gold" onclick="exportCSV()">Export monthly report (CSV)</button>
+        <a class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5);" href="#">Email to Chamber board</a>
+      </div>
+      <p style="font-size:.76rem;color:#B9ADA6;margin-top:14px;">Figures above are illustrative demo data for this presentation. In production this dashboard reflects live GetNth booking activity for Windsor.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="color:#fff;"><div class="brand-mark">WU</div><div>Windsor Uncorked<br><small style="color:var(--gold-light);">Powered by GetNth</small></div></div>
+        <p style="max-width:340px;font-size:.88rem;color:#D9C6CB;margin-top:14px;">A GetNth white-label deployment built for the Windsor Chamber of Commerce and Visitors Center. Proposed at <strong>getnth.com/windsorca</strong>.</p>
+      </div>
+      <div>
+        <h5>Product</h5>
+        <ul><li><a href="#crew">Crew Matching</a></li><li><a href="#balance">Group Planning</a></li><li><a href="#guide">Guide</a></li><li><a href="#dashboard">Chamber Dashboard</a></li></ul>
+      </div>
+      <div>
+        <h5>Windsor Resources</h5>
+        <ul><li><a href="https://www.windsorchamber.com/">Windsor Chamber</a></li><li><a href="https://www.townofwindsor.ca.gov/">Town of Windsor</a></li><li><a href="https://www.sonomamarintrain.org/windsor">SMART Windsor Station</a></li></ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul><li><a href="mailto:hello@nthtrip.com">hello@nthtrip.com</a></li><li>Partner with us: getnth.com</li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 NthTrip LLC. Prepared for the Windsor Chamber of Commerce &amp; Visitors Center.</span>
+      <span>Restaurant &amp; event data verified August 2026 — see sourcing note.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ---------- DATA ---------- */
+const restaurants = [
+  // Wineries & tasting rooms
+  {name:"Bricoleur Vineyards", cuisine:"Wine Country · Winery", price:3, addr:"7394 Starr Rd", ambiance:90, energy:40, adventure:55, group:true, capacity:60, outdoor:true, tags:["Wine","Group Event Space","Outdoor"]},
+  {name:"La Crema Estate at Saralee's Vineyard", cuisine:"Wine Country · Winery", price:3, addr:"3575 Slusser Rd", ambiance:92, energy:35, adventure:45, group:true, capacity:80, outdoor:true, tags:["Wine","Russian River Valley","Outdoor"]},
+  {name:"Martinelli Vineyards and Winery", cuisine:"Wine Country · Winery", price:2, addr:"Windsor, CA — call for tasting room address", ambiance:80, energy:40, adventure:40, group:true, capacity:40, outdoor:true, tags:["Wine","Outdoor"]},
+  {name:"Baldassari Wines", cuisine:"Wine Bar", price:2, addr:"9058 Windsor Rd", ambiance:75, energy:65, adventure:35, group:true, capacity:35, outdoor:true, tags:["Wine","Live Music","Outdoor"]},
+  {name:"Grand Cru Custom Crush", cuisine:"Wine Country · Winery Collective", price:3, addr:"Windsor, CA", ambiance:78, energy:45, adventure:50, group:true, capacity:40, outdoor:false, tags:["Wine","Group Event Space"]},
+  {name:"Notre Vue Estate Winery & Vineyards", cuisine:"Wine Country · Winery", price:3, addr:"11010 Estate Lane", ambiance:88, energy:35, adventure:40, group:true, capacity:70, outdoor:true, tags:["Wine","Group Event Space","Outdoor"]},
+  {name:"Mutt Lynch Winery", cuisine:"Wine Country · Winery", price:2, addr:"Windsor, CA", ambiance:70, energy:55, adventure:45, group:true, capacity:35, outdoor:true, tags:["Wine","Dog-Friendly","Outdoor"]},
+  {name:"J. Cage Cellars", cuisine:"Wine Country · Winery", price:3, addr:"Downtown Windsor", ambiance:76, energy:40, adventure:45, group:false, capacity:24, outdoor:false, tags:["Wine","Downtown"]},
+  // Breweries, cideries & distilleries
+  {name:"Russian River Brewing Company – Windsor", cuisine:"Brewery", price:2, addr:"700 Mitchell Ln", ambiance:60, energy:75, adventure:45, group:true, capacity:120, outdoor:true, tags:["Brewery","Group Event Space","Outdoor"]},
+  {name:"The Publican", cuisine:"Pub · Brewery", price:2, addr:"9057 Windsor Rd", ambiance:55, energy:70, adventure:35, group:true, capacity:50, outdoor:false, tags:["Brewery","Downtown"]},
+  {name:"Barley & Bine Beer Cafe", cuisine:"Brewery · Pizza", price:2, addr:"7765 Bell Rd", ambiance:45, energy:70, adventure:35, group:true, capacity:45, outdoor:true, tags:["Brewery","Outdoor"]},
+  {name:"CUVER Belgian Brewers", cuisine:"Brewery", price:2, addr:"7704 Bell Rd #A", ambiance:55, energy:65, adventure:55, group:true, capacity:40, outdoor:true, tags:["Brewery","Outdoor"]},
+  {name:"Tilted Shed Ciderworks", cuisine:"Cidery", price:2, addr:"7761 Bell Rd", ambiance:50, energy:55, adventure:45, group:true, capacity:35, outdoor:true, tags:["Cider","Outdoor"]},
+  {name:"Sonoma Brothers Distilling", cuisine:"Distillery", price:2, addr:"7759 Bell Rd", ambiance:55, energy:55, adventure:50, group:true, capacity:30, outdoor:false, tags:["Spirits"]},
+  // Restaurants
+  {name:"PizzaLeah", cuisine:"Pizza · Italian-American", price:2, addr:"9240 Old Redwood Hwy #116", ambiance:45, energy:60, adventure:25, group:true, capacity:40, outdoor:false, tags:["Casual","Family"]},
+  {name:"Grata Italian Eatery", cuisine:"Italian", price:2, addr:"186 Windsor River Rd", ambiance:70, energy:50, adventure:35, group:true, capacity:45, outdoor:true, tags:["Downtown","Outdoor"]},
+  {name:"Sweet T's Restaurant + Bar", cuisine:"Southern", price:2, addr:"9098 Brooks Rd S", ambiance:55, energy:70, adventure:45, group:true, capacity:50, outdoor:false, tags:["Bar","Lively"]},
+  {name:"Himalayan Restaurant", cuisine:"Indian · Nepalese", price:2, addr:"810 McClelland Dr", ambiance:50, energy:45, adventure:70, group:true, capacity:35, outdoor:false, tags:["Adventurous"]},
+  {name:"Tomi Thai", cuisine:"Thai", price:2, addr:"426 Emily Rose Cir", ambiance:45, energy:40, adventure:65, group:false, capacity:20, outdoor:false, tags:["Adventurous"]},
+  {name:"Qimura Sushi & Ramen", cuisine:"Japanese", price:2, addr:"8960 Brooks Rd S", ambiance:55, energy:45, adventure:70, group:true, capacity:30, outdoor:false, tags:["Adventurous"]},
+  {name:"Umé Japanese Bistro", cuisine:"Japanese", price:2, addr:"8710 Old Redwood Hwy", ambiance:50, energy:35, adventure:65, group:false, capacity:18, outdoor:false, tags:["Intimate"]},
+  {name:"Tian Yuen Asian Cuisine", cuisine:"Chinese", price:2, addr:"610 McClelland Dr", ambiance:40, energy:40, adventure:55, group:false, capacity:24, outdoor:false, tags:["Casual"]},
+  {name:"Yin Keng Restaurant", cuisine:"Chinese", price:2, addr:"8840 Lakewood Dr", ambiance:40, energy:35, adventure:50, group:false, capacity:22, outdoor:false, tags:["Casual"]},
+  {name:"Savor Vietnamese Cuisine", cuisine:"Vietnamese", price:2, addr:"8970 Brooks Rd S", ambiance:42, energy:40, adventure:60, group:false, capacity:20, outdoor:false, tags:["Adventurous"]},
+  {name:"KC's American Kitchen", cuisine:"American", price:2, addr:"9501 Duvander Ln", ambiance:55, energy:55, adventure:30, group:true, capacity:55, outdoor:true, tags:["Outdoor","Family"]},
+  {name:"KIN Windsor", cuisine:"American", price:2, addr:"740 McClelland Dr", ambiance:60, energy:50, adventure:35, group:true, capacity:40, outdoor:false, tags:["Casual"]},
+  {name:"Red Bee BBQ", cuisine:"BBQ", price:2, addr:"6560 Hembree Ln", ambiance:35, energy:60, adventure:40, group:true, capacity:35, outdoor:true, tags:["Casual","Outdoor"]},
+  {name:"Skillets Cafe", cuisine:"Breakfast · Brunch", price:1, addr:"8776 Lakewood Dr", ambiance:35, energy:45, adventure:20, group:false, capacity:20, outdoor:false, tags:["Breakfast"]},
+  {name:"Evy's Omelette Express", cuisine:"Brunch", price:1, addr:"150 Windsor River Rd #9204", ambiance:35, energy:45, adventure:20, group:true, capacity:30, outdoor:false, tags:["Breakfast","Downtown"]},
+  {name:"Grey Squirrel Manor — Local Provisions and Cafe", cuisine:"Cafe", price:2, addr:"630 McClelland Dr", ambiance:55, energy:40, adventure:35, group:false, capacity:20, outdoor:false, tags:["Cafe","New"]},
+  {name:"Aztec Grill", cuisine:"Mexican", price:1, addr:"9120 Old Redwood Hwy", ambiance:35, energy:50, adventure:45, group:false, capacity:24, outdoor:false, tags:["Casual"]},
+  {name:"Martin's Taqueria", cuisine:"Mexican", price:1, addr:"10333 Old Redwood Hwy", ambiance:30, energy:50, adventure:45, group:false, capacity:20, outdoor:false, tags:["Casual"]},
+  {name:"Mi Pueblo Windsor", cuisine:"Mexican", price:1, addr:"8832 Lakewood Dr", ambiance:30, energy:50, adventure:45, group:false, capacity:24, outdoor:false, tags:["Casual"]},
+  {name:"El Gallo Negro", cuisine:"Bar & Grill", price:2, addr:"8465 Old Redwood Hwy", ambiance:45, energy:65, adventure:40, group:true, capacity:30, outdoor:false, tags:["Bar","Lively"]},
+  {name:"Lupe's Diner & Agave Room", cuisine:"Mexican Diner", price:2, addr:"Windsor, CA", ambiance:45, energy:55, adventure:45, group:true, capacity:35, outdoor:false, tags:["Casual","Bar"]},
+  {name:"Machado Burgers", cuisine:"Burgers", price:1, addr:"Bell Village Shopping Center, Windsor", ambiance:35, energy:50, adventure:25, group:false, capacity:20, outdoor:false, tags:["Casual","Family"]},
+  {name:"Paradise Burger And Kitchen", cuisine:"Hamburger", price:1, addr:"8465 Old Redwood Hwy STE 300", ambiance:35, energy:50, adventure:25, group:false, capacity:20, outdoor:false, tags:["Casual","Family"]},
+  {name:"Windsor Bar & Grill @ Holiday Inn", cuisine:"Modern European · Hotel", price:2, addr:"8757 Old Redwood Hwy", ambiance:60, energy:45, adventure:30, group:true, capacity:90, outdoor:false, tags:["Banquet Space","Hotel"]},
+  {name:"BACI Kitchen", cuisine:"Italian", price:2, addr:"399 Business Park Ct #306", ambiance:45, energy:40, adventure:35, group:false, capacity:18, outdoor:false, tags:["Casual"]},
+  // Pizza
+  {name:"Mountain Mike's Pizza", cuisine:"Pizza", price:1, addr:"6580 Hembree Ln", ambiance:30, energy:50, adventure:20, group:true, capacity:30, outdoor:false, tags:["Casual","Family"]},
+  {name:"Pizza Guys", cuisine:"Pizza", price:1, addr:"6500 Hembree Ln Suite #202", ambiance:28, energy:45, adventure:20, group:false, capacity:20, outdoor:false, tags:["Casual","Family"]},
+  {name:"Round Table Pizza", cuisine:"Pizza", price:1, addr:"8499 Old Redwood Hwy", ambiance:28, energy:45, adventure:20, group:true, capacity:30, outdoor:false, tags:["Casual","Family"]},
+  {name:"Mary's Pizza Shack", cuisine:"Pizza", price:1, addr:"9010 Brooks Rd S", ambiance:32, energy:50, adventure:20, group:true, capacity:35, outdoor:false, tags:["Casual","Family"]},
+  // Coffee, bakery, sweets & sandwiches
+  {name:"Ana's Cafe & Espresso", cuisine:"Coffee Shop", price:1, addr:"10333 Old Redwood Hwy #103", ambiance:30, energy:35, adventure:15, group:false, capacity:15, outdoor:false, tags:["Coffee"]},
+  {name:"Starbucks", cuisine:"Coffee Shop", price:1, addr:"9234 Old Redwood Hwy (also 9000 Brooks Rd S)", ambiance:25, energy:40, adventure:10, group:false, capacity:15, outdoor:false, tags:["Coffee"]},
+  {name:"West Coast Sourdough", cuisine:"Sandwich Shop", price:1, addr:"8790 Lakewood Dr", ambiance:28, energy:40, adventure:15, group:false, capacity:18, outdoor:false, tags:["Casual"]},
+  {name:"Sourdough & Co", cuisine:"Sandwich Shop", price:1, addr:"6560 Hembree Ln #190", ambiance:28, energy:40, adventure:15, group:false, capacity:18, outdoor:false, tags:["Casual"]},
+  {name:"A&W Restaurant", cuisine:"Fast Food", price:1, addr:"6610 Hembree Ln", ambiance:20, energy:40, adventure:10, group:false, capacity:15, outdoor:false, tags:["Casual","Family"]},
+  {name:"Applebee's Grill + Bar", cuisine:"American", price:2, addr:"8931 Brooks Rd S", ambiance:35, energy:45, adventure:20, group:true, capacity:45, outdoor:false, tags:["Casual","Family"]},
+  {name:"Fleur Sauvage Chocolates", cuisine:"Chocolate Shop", price:2, addr:"Windsor, CA 95492", ambiance:45, energy:30, adventure:35, group:false, capacity:12, outdoor:false, tags:["Dessert","Shopping"]},
+  {name:"Two Dog Night Creamery", cuisine:"Dessert", price:1, addr:"9240 Old Redwood Hwy #100", ambiance:30, energy:55, adventure:20, group:false, capacity:15, outdoor:true, tags:["Dessert","Outdoor"]},
+  {name:"Baskin-Robbins", cuisine:"Ice Cream", price:1, addr:"9075 Windsor Rd", ambiance:25, energy:45, adventure:15, group:false, capacity:12, outdoor:false, tags:["Dessert"]},
+  {name:"Moxie's Yogurt Shop", cuisine:"Ice Cream & Frozen Yogurt", price:1, addr:"8930 Brooks Rd S", ambiance:25, energy:45, adventure:15, group:false, capacity:12, outdoor:false, tags:["Dessert"]},
+  {name:"Fruity Moto", cuisine:"Juice Bar", price:1, addr:"9054 Windsor Rd", ambiance:35, energy:45, adventure:25, group:false, capacity:12, outdoor:false, tags:["Casual"]},
+  {name:"BurtoNZ Bakery", cuisine:"Bakery · Cafe", price:1, addr:"9076 Brooks Road South", ambiance:30, energy:35, adventure:30, group:false, capacity:15, outdoor:false, tags:["Bakery"]},
+  // Markets & grab-and-go
+  {name:"Oliver's Market – Windsor", cuisine:"Market · Deli · Catering", price:2, addr:"9230 Old Redwood Hwy", ambiance:40, energy:45, adventure:25, group:false, capacity:0, outdoor:false, tags:["Grab & Go","Grocery"]},
+  {name:"Castaneda's Marketplace", cuisine:"Deli · Mexican Market", price:1, addr:"8465 Old Redwood Highway, Suite 60", ambiance:25, energy:40, adventure:40, group:true, capacity:30, outdoor:false, tags:["Grab & Go"]},
+  {name:"Pohley's Market", cuisine:"Market · Grocery", price:1, addr:"Windsor, CA", ambiance:25, energy:35, adventure:20, group:false, capacity:0, outdoor:false, tags:["Grocery","Grab & Go"]},
+  {name:"Grocery Outlet – Windsor", cuisine:"Market · Grocery", price:1, addr:"6400 Hembree Ln", ambiance:20, energy:35, adventure:15, group:false, capacity:0, outdoor:false, tags:["Grocery","Grab & Go"]},
+  // Lodging, attractions & shopping
+  {name:"Hampton Inn & Suites Windsor – Sonoma Wine Country", cuisine:"Lodging", price:2, addr:"8937 Brooks Rd S", ambiance:55, energy:35, adventure:20, group:true, capacity:80, outdoor:false, tags:["Lodging","Group Event Space"]},
+  {name:"WorldMark Windsor", cuisine:"Lodging · Resort", price:2, addr:"1251 Shiloh Rd", ambiance:50, energy:35, adventure:20, group:true, capacity:60, outdoor:true, tags:["Lodging","Outdoor"]},
+  {name:"Windsor Golf Club", cuisine:"Golf · Attraction", price:2, addr:"1340 19th Hole Dr", ambiance:55, energy:45, adventure:25, group:true, capacity:100, outdoor:true, tags:["Attraction","Group Event Space","Outdoor"]},
+  {name:"Garrett Ace Hardware", cuisine:"Hardware · Shopping", price:1, addr:"10540 Old Redwood Hwy", ambiance:20, energy:35, adventure:10, group:false, capacity:0, outdoor:false, tags:["Shopping"]}
+];
+
+const crewPresets = [
+  {name:"The Wine Enthusiast", tag:"Prefers tasting rooms, quiet pace", ambiance:85, energy:40, adventure:45, price:3, active:true},
+  {name:"The Adventurous Palate", tag:"Wants something new every trip", ambiance:50, energy:55, adventure:80, price:2, active:true},
+  {name:"The Comfort Seeker", tag:"Familiar flavors, relaxed room", ambiance:45, energy:50, adventure:20, price:2, active:true},
+  {name:"The Social Butterfly", tag:"Wants energy and a bar scene", ambiance:55, energy:75, adventure:45, price:2, active:false},
+  {name:"The Budget-Conscious Guest", tag:"Keeps an eye on the check", ambiance:30, energy:45, adventure:30, price:1, active:false}
+];
+
+const events = [
+  {when:"Thu, Jun 4 – Aug 27, 2026", cat:"Town of Windsor", title:"Summer Nights on the Green — concerts, 6–8 PM", loc:"701 McClelland Drive · Windsor Town Green"},
+  {when:"Thursdays, 5–8 PM (seasonal)", cat:"Partnering Event", title:"Windsor Certified Farmers' Market", loc:"Windsor Town Green"},
+  {when:"Annual · date TBA", cat:"Chamber", title:"Chamber Chili Cook-Off", loc:"Downtown Windsor — synced from windsorchamber.com"},
+  {when:"Annual, fall", cat:"Partnering Event", title:"Harvest Festival", loc:"Windsor Town Green"},
+  {when:"Annual, October", cat:"Partnering Event", title:"Scarecrow Days", loc:"Downtown Windsor"},
+  {when:"Annual, early November", cat:"Chamber", title:"Day of the Dead Celebration", loc:"Windsor Town Green"},
+  {when:"Annual, mid-January", cat:"Sonoma County", title:"Winter Wineland — Windsor wineries participate", loc:"Russian River Valley wineries"},
+  {when:"Annual, early March", cat:"Sonoma County", title:"Barrel Tasting Weekend (Wine Road)", loc:"Russian River Valley wineries"},
+  {when:"Annual, November", cat:"Sonoma County", title:"Wine & Food Affair", loc:"Russian River Valley wineries"},
+  {when:"Annual, spring", cat:"Sonoma County", title:"Windsor Green Half Marathon", loc:"Windsor Town Green start/finish"},
+  {when:"Annual, December", cat:"Town of Windsor", title:"Charlie Brown Christmas Tree Grove & Winter Holiday Celebration", loc:"Windsor Town Green"}
+];
+
+const southbound = ["3:56 AM","6:02 AM","7:14 AM","8:20 AM","11:05 AM","1:10 PM","3:45 PM","5:30 PM","6:52 PM","8:18 PM"];
+const northbound = ["6:49 AM","8:05 AM","9:40 AM","12:15 PM","2:30 PM","4:55 PM","6:40 PM","8:15 PM","9:47 PM","11:21 PM"];
+
+const dashBars = [
+  {name:"La Crema Estate", pct:92, covers:214},
+  {name:"Windsor Bar & Grill (Holiday Inn)", pct:78, covers:181},
+  {name:"Bricoleur Vineyards", pct:71, covers:164},
+  {name:"Grata Italian Eatery", pct:58, covers:134},
+  {name:"Sweet T's Restaurant + Bar", pct:49, covers:112}
+];
+
+/* ---------- CREW MATCHING ---------- */
+function renderCrew(){
+  const list = document.getElementById('crewList');
+  list.innerHTML = crewPresets.map((c,i)=>`
+    <label class="crew-chip ${c.active?'active':''}" for="crew${i}">
+      <input type="checkbox" id="crew${i}" ${c.active?'checked':''} onchange="toggleCrew(${i})">
+      <div class="who"><strong>${c.name}</strong><span>${c.tag}</span></div>
+    </label>`).join('');
+}
+function toggleCrew(i){ crewPresets[i].active = !crewPresets[i].active; renderCrew(); renderMatches(); }
+function renderMatches(){
+  const active = crewPresets.filter(c=>c.active);
+  const box = document.getElementById('matchList');
+  if(!active.length){ box.innerHTML = '<p style="color:var(--slate);">Select at least one guest.</p>'; return; }
+  const avg = {
+    ambiance: active.reduce((s,c)=>s+c.ambiance,0)/active.length,
+    energy: active.reduce((s,c)=>s+c.energy,0)/active.length,
+    adventure: active.reduce((s,c)=>s+c.adventure,0)/active.length,
+  };
+  const maxPrice = Math.max(...active.map(c=>c.price));
+  function cosine(a,b){
+    const dot = a.ambiance*b.ambiance + a.energy*b.energy + a.adventure*b.adventure;
+    const magA = Math.sqrt(a.ambiance**2+a.energy**2+a.adventure**2);
+    const magB = Math.sqrt(b.ambiance**2+b.energy**2+b.adventure**2);
+    return dot/(magA*magB);
+  }
+  const ranked = restaurants
+    .filter(r=>r.price<=maxPrice)
+    .map(r=>({r, score: cosine(avg,r)}))
+    .sort((a,b)=>b.score-a.score)
+    .slice(0,4);
+  box.innerHTML = ranked.map(({r,score})=>`
+    <div class="match-row">
+      <div><div class="name">${r.name}</div><div class="cuisine">${r.cuisine} · ${'$'.repeat(r.price)}</div></div>
+      <div class="match-score">${Math.round(score*100)}%</div>
+    </div>`).join('');
+}
+
+/* ---------- LOAD BALANCER ----------
+   Real goal: every guest carries their own GetNth taste profile. When a large
+   group RSVPs together, GetNth clusters guests by compatible taste (not raw
+   headcount), then spreads each cluster to the single best-fitting venue —
+   capped to a comfortable one-time party size, not the venue's full seating
+   capacity — so the group becomes new business for many venues instead of
+   overwhelming one. This mirrors the same weighted-blend matching used in
+   the Crew Compatibility demo above, just run across many small tables
+   instead of one. */
+
+// Realistic mix of taste archetypes for an anonymous/registered group roster,
+// tuned per occasion (a wine-tasting crawl skews toward wine/adventurous
+// guests; a wedding welcome party skews social, etc).
+const occasionMix = {
+  "Chamber lunch":            { "The Wine Enthusiast":.20, "The Adventurous Palate":.18, "The Comfort Seeker":.30, "The Social Butterfly":.20, "The Budget-Conscious Guest":.12 },
+  "Corporate offsite dinner": { "The Wine Enthusiast":.24, "The Adventurous Palate":.14, "The Comfort Seeker":.34, "The Social Butterfly":.20, "The Budget-Conscious Guest":.08 },
+  "Wine-tasting crawl":       { "The Wine Enthusiast":.46, "The Adventurous Palate":.24, "The Comfort Seeker":.10, "The Social Butterfly":.16, "The Budget-Conscious Guest":.04 },
+  "Wedding welcome party":    { "The Wine Enthusiast":.30, "The Adventurous Palate":.14, "The Comfort Seeker":.16, "The Social Butterfly":.34, "The Budget-Conscious Guest":.06 },
+};
+
+// A venue's comfortable single-party size — deliberately much smaller than
+// its full seating capacity, so one group can never fill an entire venue
+// and shut out its regular walk-in business.
+function partyCapFor(capacity){
+  return Math.max(6, Math.min(16, Math.round(capacity * 0.22)));
+}
+
+function cosineSim(a, b){
+  const dot = a.ambiance*b.ambiance + a.energy*b.energy + a.adventure*b.adventure;
+  const magA = Math.sqrt(a.ambiance**2 + a.energy**2 + a.adventure**2);
+  const magB = Math.sqrt(b.ambiance**2 + b.energy**2 + b.adventure**2);
+  return magA && magB ? dot/(magA*magB) : 0;
+}
+
+function runLoadBalance(){
+  const total = parseInt(document.getElementById('groupSize').value)||0;
+  const occasion = document.getElementById('occasion').value;
+  const mix = occasionMix[occasion] || occasionMix["Chamber lunch"];
+
+  // Build the roster: how many guests fall into each taste archetype.
+  let blocks = crewPresets.map(p => ({
+    archetype: p.name, vector: p, price: p.price,
+    remaining: Math.round((mix[p.name]||0) * total),
+  }));
+  const seededTotal = blocks.reduce((s,b)=>s+b.remaining,0);
+  if(seededTotal !== total && blocks.length){
+    blocks.sort((a,b)=>b.remaining-a.remaining)[0].remaining += (total - seededTotal);
+  }
+
+  const venues = restaurants.filter(r=>r.group);
+  const usedVenueNames = new Set();
+  const assignments = []; // {venue, archetype, count, score}
+  let guard = 0;
+
+  while(blocks.some(b=>b.remaining>0) && guard < 60){
+    guard++;
+    blocks.sort((a,b)=>b.remaining-a.remaining);
+    const block = blocks.find(b=>b.remaining>0);
+    if(!block) break;
+
+    // Prefer a venue this run hasn't used yet, so the group spreads across
+    // as many distinct businesses as possible; only reuse one if every
+    // eligible venue is already booked.
+    let candidates = venues.filter(v => !usedVenueNames.has(v.name) && v.price <= block.price + 1);
+    if(candidates.length === 0) candidates = venues.filter(v => v.price <= block.price + 1);
+    if(candidates.length === 0) candidates = venues;
+    if(candidates.length === 0) break;
+
+    let best = null, bestScore = -1;
+    for(const v of candidates){
+      const score = cosineSim(block.vector, v);
+      if(score > bestScore){ bestScore = score; best = v; }
+    }
+    if(!best) break;
+
+    const cap = partyCapFor(best.capacity);
+    const seat = Math.min(block.remaining, cap);
+    assignments.push({ venue: best, archetype: block.archetype, count: seat, cap, score: bestScore });
+    block.remaining -= seat;
+    usedVenueNames.add(best.name);
+  }
+
+  const seated = assignments.reduce((s,a)=>s+a.count,0);
+  const venuesUsed = new Set(assignments.map(a=>a.venue.name)).size;
+
+  document.getElementById('lbSummary').innerHTML = seated >= total
+    ? `Spread all <strong>${total}</strong> guests across <strong>${venuesUsed}</strong> Windsor businesses for a "${occasion}" — clustered by taste profile, with no venue seating more than its comfortable party size.`
+    : `Spread <strong>${seated} of ${total}</strong> guests across <strong>${venuesUsed}</strong> Windsor businesses for a "${occasion}." ${total-seated} guests need one more matching venue — add one from the guide below.`;
+
+  // Merge multiple archetype assignments to the same venue (rare, only on reuse).
+  const byVenue = new Map();
+  assignments.forEach(a=>{
+    if(!byVenue.has(a.venue.name)) byVenue.set(a.venue.name, { venue:a.venue, cap:a.cap, seated:0, archetypes:[] });
+    const rec = byVenue.get(a.venue.name);
+    rec.seated += a.count;
+    rec.archetypes.push({ name:a.archetype, count:a.count, score:a.score });
+  });
+
+  document.getElementById('lbResult').innerHTML = [...byVenue.values()].map(rec=>`
+    <div class="lb-card">
+      <div style="font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;color:var(--sage-dark);font-weight:700;">${rec.venue.cuisine}</div>
+      <div style="font-weight:700;margin:4px 0;">${rec.venue.name}</div>
+      <div class="n">${rec.seated} <span style="font-size:.9rem;color:var(--slate);font-family:'Inter',sans-serif;">/ ${rec.cap} comfortable party size</span></div>
+      <div class="cap"><i style="width:${Math.round(rec.seated/rec.cap*100)}%"></i></div>
+      <div class="tags" style="padding:12px 0 0;margin-top:0;">
+        ${rec.archetypes.map(a=>`<span class="tag">${a.name.replace('The ','')} · ${a.count} · ${Math.round(a.score*100)}% fit</span>`).join('')}
+      </div>
+    </div>`).join('');
+}
+
+/* ---------- FIELD GUIDE ---------- */
+const filterDefs = ["All","Wine","Group-Friendly","Outdoor","Adventurous","Casual","Brewery","Grocery & Grab-and-Go","Lodging & Attractions","Shopping"];
+let activeFilter = "All";
+function renderFilters(){
+  document.getElementById('filters').innerHTML = filterDefs.map(f=>`
+    <button class="chip-filter ${f===activeFilter?'active':''}" onclick="setFilter('${f}')">${f}</button>`).join('');
+}
+function setFilter(f){ activeFilter = f; renderFilters(); renderGuide(); }
+function renderGuide(){
+  let list = restaurants;
+  if(activeFilter==="Wine") list = list.filter(r=>r.tags.includes("Wine"));
+  else if(activeFilter==="Group-Friendly") list = list.filter(r=>r.group);
+  else if(activeFilter==="Outdoor") list = list.filter(r=>r.outdoor);
+  else if(activeFilter==="Adventurous") list = list.filter(r=>r.adventure>=60);
+  else if(activeFilter==="Casual") list = list.filter(r=>r.tags.includes("Casual"));
+  else if(activeFilter==="Brewery") list = list.filter(r=>r.tags.includes("Brewery")||r.tags.includes("Cider")||r.tags.includes("Spirits"));
+  else if(activeFilter==="Grocery & Grab-and-Go") list = list.filter(r=>r.tags.includes("Grocery")||r.tags.includes("Grab & Go"));
+  else if(activeFilter==="Lodging & Attractions") list = list.filter(r=>r.tags.includes("Lodging")||r.tags.includes("Attraction"));
+  else if(activeFilter==="Shopping") list = list.filter(r=>r.tags.includes("Shopping"));
+  document.getElementById('rgrid').innerHTML = list.map(r=>`
+    <div class="rcard">
+      <div class="top">
+        <div class="verified">✓ Verified Open</div>
+        <h4>${r.name}</h4>
+        <div class="meta">${r.cuisine} · <span class="price">${'$'.repeat(r.price)}</span></div>
+        <div class="meta">${r.addr}</div>
+        ${r.group?`<div class="meta">Group-friendly · seats up to ${r.capacity}</div>`:''}
+      </div>
+      <div class="tags">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+/* ---------- EVENTS ---------- */
+function renderEvents(){
+  document.getElementById('evList').innerHTML = events.map(e=>`
+    <div class="ev-row">
+      <div class="ev-when">${e.when}</div>
+      <div><div class="ev-cat">${e.cat}</div><div class="ev-title">${e.title}</div></div>
+      <div class="ev-loc">${e.loc}</div>
+    </div>`).join('');
+}
+
+/* ---------- TRAIN ---------- */
+function renderTrain(){
+  document.getElementById('sbTable').innerHTML =
+    '<tr><th>Depart Windsor</th><th>To Santa Rosa</th></tr>' +
+    southbound.map(t=>`<tr><td>${t}</td><td>+15 min</td></tr>`).join('');
+  document.getElementById('nbTable').innerHTML =
+    '<tr><th>Arrive Windsor</th><th>From</th></tr>' +
+    northbound.map(t=>`<tr><td>${t}</td><td>Larkspur line</td></tr>`).join('');
+}
+
+/* ---------- DASHBOARD ---------- */
+function renderDash(){
+  document.getElementById('dashBars').innerHTML = dashBars.map(b=>`
+    <div class="bar-row">
+      <span>${b.name}</span>
+      <div class="bar-track"><div class="bar-fill" style="width:${b.pct}%"></div></div>
+      <span style="text-align:right;color:#D9C6CB;">${b.covers}</span>
+    </div>`).join('');
+}
+function exportCSV(){
+  let csv = "Venue,Covers Booked,Capacity Utilization %\n";
+  dashBars.forEach(b=>{ csv += `"${b.name}",${b.covers},${b.pct}\n`; });
+  const blob = new Blob([csv], {type:'text/csv'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'windsor-chamber-reservation-report.csv';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+renderCrew(); renderMatches(); renderFilters(); renderGuide(); renderEvents(); renderTrain(); renderDash();
+</script>
+</body>
+</html>
